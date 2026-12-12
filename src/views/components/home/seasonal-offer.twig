@@ -1,0 +1,35 @@
+{#
+| Variable                 | Type     | Description                                        |
+|--------------------------|----------|----------------------------------------------------|
+| component.background     | string   | Banner image                                       |
+| component.season         | ?string  | Season label (رمضان، العيد، اليوم الوطني ...)      |
+| component.title          | ?string  | Offer title                                        |
+| component.description    | ?string  | Offer text                                         |
+| component.end_date       | ?string  | Offer end date, YYYY-MM-DD, shows a countdown      |
+| component.button_text    | ?string  | Call to action label                               |
+| component.button_url     | ?string  | Call to action link                                |
+| position                 | int      | Sorting number start from zero                     |
+#}
+<section component-id="{{ componentId }}" data-testid="oud-seasonal-offer" class="s-block oud-season">
+    <div class="container">
+        <div class="oud-season__card" style="background-image: url('{{ component.background }}');">
+            <div class="oud-season__overlay"></div>
+            <div class="oud-season__content">
+                {% if component.season %}<span class="oud-eyebrow">{{ component.season }}</span>{% endif %}
+                {% if component.title %}<h2 class="oud-season__title">{{ component.title }}</h2>{% endif %}
+                {% if component.description %}<p class="oud-season__text">{{ component.description }}</p>{% endif %}
+                {% if component.end_date %}
+                    <div class="oud-countdown" data-end="{{ component.end_date }}" hidden>
+                        <span><b data-unit="days">0</b>{{ trans('blocks.oud.days') }}</span>
+                        <span><b data-unit="hours">0</b>{{ trans('blocks.oud.hours') }}</span>
+                        <span><b data-unit="minutes">0</b>{{ trans('blocks.oud.minutes') }}</span>
+                        <span><b data-unit="seconds">0</b>{{ trans('blocks.oud.seconds') }}</span>
+                    </div>
+                {% endif %}
+                {% if component.button_text and component.button_url and component.button_url != '#' %}
+                    <a href="{{ component.button_url }}" class="oud-btn">{{ component.button_text }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>

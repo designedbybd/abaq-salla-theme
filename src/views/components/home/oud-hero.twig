@@ -1,0 +1,33 @@
+{#
+| Variable                 | Type    | Description                              |
+|--------------------------|---------|------------------------------------------|
+| component.background     | string  | Hero background image                    |
+| component.eyebrow        | ?string | Small line above the title               |
+| component.title          | ?string | Main title                               |
+| component.description    | ?string | Supporting text                          |
+| component.button_text    | ?string | Call to action label                     |
+| component.button_url     | ?string | Call to action link                      |
+| component.align          | string  | start, center                            |
+| position                 | int     | Sorting number start from zero           |
+#}
+<section component-id="{{ componentId }}" data-testid="oud-hero" class="s-block oud-hero oud-hero--{{ component.align ?: 'center' }}">
+    <div class="oud-hero__media" style="background-image: url('{{ component.background }}');"></div>
+    <div class="oud-hero__overlay"></div>
+    <div class="container oud-hero__content">
+        <div class="oud-hero__box">
+            {% if component.eyebrow %}
+                <span class="oud-eyebrow">{{ component.eyebrow }}</span>
+            {% endif %}
+            {% if component.title %}
+                <h2 class="oud-hero__title">{{ component.title }}</h2>
+            {% endif %}
+            <span class="oud-divider" aria-hidden="true"></span>
+            {% if component.description %}
+                <p class="oud-hero__text">{{ component.description }}</p>
+            {% endif %}
+            {% if component.button_text and component.button_url and component.button_url != '#' %}
+                <a href="{{ component.button_url }}" class="oud-btn">{{ component.button_text }}</a>
+            {% endif %}
+        </div>
+    </div>
+</section>

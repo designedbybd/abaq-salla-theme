@@ -1,0 +1,45 @@
+{#
+| Variable                 | Type      | Description                               |
+|--------------------------|-----------|-------------------------------------------|
+| component.image          | string    | Side image of a gift box                  |
+| component.title          | ?string   | Section title                             |
+| component.description    | ?string   | Section text                              |
+| component.perks          | object[]  | Short perks (تغليف فاخر، بطاقة إهداء ...) |
+| component.perks[].text   | string    | Perk text                                 |
+| component.products       | object[]  | Selected gift set products                |
+| component.button_text    | ?string   | Call to action label                      |
+| component.button_url     | ?string   | Call to action link                       |
+| position                 | int       | Sorting number start from zero            |
+#}
+<section component-id="{{ componentId }}" data-testid="oud-gift-sets" class="s-block oud-gifts">
+    <div class="container">
+        <div class="oud-gifts__intro">
+            <div class="oud-gifts__media">
+                <img src="{{ component.image ?: 'images/placeholder.png' | asset }}" alt="{{ component.title }}" loading="lazy" width="600" height="600"/>
+            </div>
+            <div class="oud-gifts__text">
+                {% if component.title %}<h2 class="oud-heading__title">{{ component.title }}</h2>{% endif %}
+                <span class="oud-divider oud-divider--start" aria-hidden="true"></span>
+                {% if component.description %}<p>{{ component.description }}</p>{% endif %}
+                {% if component.perks|length %}
+                    <ul class="oud-gifts__perks">
+                        {% for perk in component.perks %}
+                            {% if perk.text %}<li><i class="sicon-check"></i>{{ perk.text }}</li>{% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                {% if component.button_text and component.button_url and component.button_url != '#' %}
+                    <a href="{{ component.button_url }}" class="oud-btn">{{ component.button_text }}</a>
+                {% endif %}
+            </div>
+        </div>
+        {% if component.products|length %}
+            <salla-products-slider
+                source="selected"
+                source-value="[{{ component.products|map((product) => product.id)|join(',') }}]"
+                block-title=" "
+                slider-id="oud-gift-sets-{{ position }}"
+            ></salla-products-slider>
+        {% endif %}
+    </div>
+</section>

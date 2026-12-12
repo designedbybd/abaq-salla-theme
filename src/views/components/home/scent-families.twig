@@ -1,0 +1,32 @@
+{#
+| Variable                    | Type     | Description                       |
+|-----------------------------|----------|-----------------------------------|
+| component.title             | ?string  | Section title                     |
+| component.subtitle          | ?string  | Section subtitle                  |
+| component.families          | object[] | Scent families                    |
+| component.families[].image  | string   | Family image                      |
+| component.families[].title  | string   | Family name (عود، مسك، ورد ...)   |
+| component.families[].note   | ?string  | Short description of the scent    |
+| component.families[].url    | string   | Link to the category or tag       |
+| position                    | int      | Sorting number start from zero    |
+#}
+<section component-id="{{ componentId }}" data-testid="oud-scent-families" class="s-block oud-families">
+    <div class="container">
+        {% include 'components.home.partials.oud-heading' with { title: component.title, subtitle: component.subtitle } %}
+        <div class="oud-families__grid">
+            {% for family in component.families %}
+                {% if family.title %}
+                    <a href="{{ family.url ?: '#' }}" class="oud-family">
+                        <span class="oud-family__img">
+                            <img src="{{ family.image ?: 'images/placeholder.png' | asset }}" alt="{{ family.title }}" loading="lazy" width="320" height="320"/>
+                        </span>
+                        <span class="oud-family__title">{{ family.title }}</span>
+                        {% if family.note %}
+                            <span class="oud-family__note">{{ family.note }}</span>
+                        {% endif %}
+                    </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>

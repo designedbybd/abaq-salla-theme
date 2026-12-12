@@ -1,0 +1,7 @@
+{% if title or subtitle %}
+    <div class="oud-heading">
+        {% if title %}<h2 class="oud-heading__title">{{ title }}</h2>{% endif %}
+        <span class="oud-divider" aria-hidden="true"></span>
+        {% if subtitle %}<p class="oud-heading__subtitle">{{ subtitle }}</p>{% endif %}
+    </div>
+{% endif %}

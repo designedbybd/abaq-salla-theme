@@ -1,0 +1,399 @@
+/**
+ * Oud & perfume theme layer (عبق).
+ * Luxury look on top of Raed: dark or light background, gold accent, framed sections.
+ */
+
+.theme-oud {
+  --oud-accent: #c9a45c;
+  --oud-accent-soft: rgba(201, 164, 92, .16);
+  --oud-bg: #fbf8f3;
+  --oud-surface: #ffffff;
+  --oud-text: #2a211b;
+  --oud-muted: #7a6c60;
+  --oud-line: rgba(42, 33, 27, .12);
+  --oud-heading-font: var(--font-main);
+
+  &.oud-accent-copper {
+    --oud-accent: #b87333;
+    --oud-accent-soft: rgba(184, 115, 51, .16);
+  }
+
+  &.oud-accent-silver {
+    --oud-accent: #b8bcc2;
+    --oud-accent-soft: rgba(184, 188, 194, .18);
+  }
+
+  &.oud-dark {
+    --oud-bg: #14100d;
+    --oud-surface: #1e1915;
+    --oud-text: #f3ece2;
+    --oud-muted: #b5a898;
+    --oud-line: rgba(243, 236, 226, .12);
+  }
+
+  background-color: var(--oud-bg);
+  color: var(--oud-text);
+}
+
+/* Dark mode for the shared Raed parts */
+.theme-oud.oud-dark {
+  .app-inner,
+  .store-header,
+  .main-nav-container,
+  .s-block--features__item,
+  .s-product-card-entry,
+  .s-products-slider-card,
+  .cart-item,
+  .product-single .main-content,
+  .breadcrumbs {
+    background-color: var(--oud-surface);
+    color: var(--oud-text);
+  }
+
+  .app-inner { background-color: var(--oud-bg); }
+
+  h1, h2, h3, h4, .s-product-card-content-title a, .s-block__title h2 {
+    color: var(--oud-text);
+  }
+
+  .s-product-card-entry {
+    border: 1px solid var(--oud-line);
+    box-shadow: none;
+  }
+
+  .s-product-card-price,
+  .s-product-card-sale-price h4 {
+    color: var(--oud-accent);
+  }
+
+  input, select, textarea {
+    background-color: var(--oud-surface);
+    color: var(--oud-text);
+    border-color: var(--oud-line);
+  }
+}
+
+/* Shared pieces */
+.oud-eyebrow {
+  display: inline-block;
+  font-size: .8rem;
+  letter-spacing: .2em;
+  color: var(--oud-accent);
+  margin-bottom: .75rem;
+}
+
+.oud-divider {
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin: 1rem auto;
+  background: linear-gradient(90deg, transparent, var(--oud-accent), transparent);
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background: var(--oud-accent);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  &--start {
+    margin-inline-start: 0;
+  }
+}
+
+.oud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .85rem 2.25rem;
+  border: 1px solid var(--oud-accent);
+  color: var(--oud-accent);
+  font-weight: 500;
+  letter-spacing: .05em;
+  transition: background-color .3s, color .3s;
+
+  &:hover {
+    background-color: var(--oud-accent);
+    color: #14100d;
+  }
+}
+
+.oud-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+
+  &__title {
+    font-family: var(--oud-heading-font);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--oud-text);
+  }
+
+  &__subtitle {
+    color: var(--oud-muted);
+    max-width: 36rem;
+    margin: 0 auto;
+  }
+}
+
+/* Hero */
+.oud-hero {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 0 !important;
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
+    animation: oudZoom 18s ease-out forwards;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 16, 13, .35), rgba(20, 16, 13, .8));
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+  }
+
+  &--center &__content { justify-content: center; text-align: center; }
+  &--start &__content { justify-content: flex-start; text-align: start; }
+  &--start .oud-divider { margin-inline-start: 0; }
+
+  &__box {
+    max-width: 40rem;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(201, 164, 92, .45);
+    outline: 1px solid rgba(201, 164, 92, .2);
+    outline-offset: 8px;
+    background: rgba(20, 16, 13, .35);
+    backdrop-filter: blur(2px);
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #f3ece2;
+
+    @media (min-width: 768px) { font-size: 3rem; }
+  }
+
+  &__text {
+    color: rgba(243, 236, 226, .85);
+    margin-bottom: 1.75rem;
+    line-height: 1.9;
+  }
+}
+
+@keyframes oudZoom {
+  to { transform: scale(1); }
+}
+
+/* Scent families */
+.oud-families__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  @media (min-width: 768px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 1024px) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+}
+
+.oud-family {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .4rem;
+
+  &__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--oud-line);
+    padding: 6px;
+    transition: border-color .3s;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      transition: transform .6s;
+    }
+  }
+
+  &:hover &__img { border-color: var(--oud-accent); }
+  &:hover &__img img { transform: scale(1.06); }
+
+  &__title {
+    margin-top: .5rem;
+    font-weight: 700;
+    color: var(--oud-text);
+  }
+
+  &__note {
+    font-size: .8rem;
+    color: var(--oud-muted);
+  }
+}
+
+/* Gift sets */
+.oud-gifts__intro {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  @media (min-width: 768px) { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+
+.oud-gifts__media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--oud-line);
+}
+
+.oud-gifts__text p {
+  color: var(--oud-muted);
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+
+.oud-gifts__perks {
+  margin-bottom: 1.75rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .35rem 0;
+    color: var(--oud-text);
+  }
+
+  i { color: var(--oud-accent); }
+}
+
+/* Seasonal offer */
+.oud-season__card {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--oud-accent);
+}
+
+.oud-season__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(20, 16, 13, .55), rgba(20, 16, 13, .85));
+}
+
+.oud-season__content {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 1.5rem;
+  color: #f3ece2;
+}
+
+.oud-season__title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+.oud-season__text {
+  color: rgba(243, 236, 226, .85);
+  margin-bottom: 1.5rem;
+}
+
+.oud-countdown {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  margin-bottom: 1.75rem;
+
+  &[hidden] { display: none; }
+
+  span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 64px;
+    padding: .6rem .4rem;
+    border: 1px solid rgba(201, 164, 92, .5);
+    font-size: .75rem;
+    color: rgba(243, 236, 226, .8);
+  }
+
+  b {
+    font-size: 1.5rem;
+    color: var(--oud-accent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Brand story */
+.oud-story__inner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+
+  @media (min-width: 768px) { grid-template-columns: 5fr 7fr; gap: 4rem; }
+}
+
+.oud-story__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  outline: 1px solid var(--oud-accent);
+  outline-offset: -16px;
+}
+
+.oud-story__text p {
+  color: var(--oud-muted);
+  line-height: 2;
+}
+
+.oud-story__signature {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  color: var(--oud-accent);
+}
+
+.oud-story__stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--oud-line);
+
+  div { display: flex; flex-direction: column; }
+  b { font-size: 1.75rem; color: var(--oud-accent); }
+  span { font-size: .85rem; color: var(--oud-muted); }
+}
